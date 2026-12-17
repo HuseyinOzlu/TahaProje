@@ -1,0 +1,241 @@
+// Color Palette from styles.css following the 60-30-10 Color Theory:
+// 60% Dominant: --background-50 (#faf8eb) & --background-100 (#f5f0d6)
+// 30% Secondary: --primary-900 (#1d1616) / --primary-800 (#3b2d2b) / --primary-100 (#e9e2e2)
+// 10% Accent: --accent-500 (#bd6342) & --accent-600 (#974f35)
+
+$bg-dominant: #faf8eb;
+$bg-surface: #f5f0d6;
+$primary-dark: #1d1616;
+$primary-structural: #3b2d2b;
+$primary-muted: #755a57;
+$primary-border: #d4c6c4;
+$accent-terracotta: #bd6342;
+$accent-terracotta-hover: #974f35;
+$text-ink: #10090f;
+$text-plum-muted: #63365a;
+
+// Bootstrap 5 variable overrides
+$body-bg: $bg-dominant;
+$body-color: $text-ink;
+$primary: $primary-structural;
+$secondary: $primary-muted;
+$warning: $accent-terracotta;
+$light: $bg-surface;
+$dark: $primary-dark;
+$border-color: $primary-border;
+$border-radius: 0.25rem;
+$border-radius-lg: 0.5rem;
+$font-family-sans-serif: var(--font-plus-jakarta), 'Helvetica Neue', Arial, sans-serif;
+$headings-font-family: var(--font-cormorant), Georgia, serif;
+$headings-font-weight: 500;
+$btn-border-radius: 0.2rem;
+$btn-padding-y: 0.72rem;
+$btn-padding-x: 1.6rem;
+$input-bg: #ffffff;
+$input-border-color: $primary-border;
+$input-focus-border-color: $accent-terracotta;
+$input-focus-box-shadow: 0 0 0 0.16rem rgba(189, 99, 66, 0.2);
+
+@import 'bootstrap/scss/bootstrap';
+
+:root {
+  --text-50: #f6eff4;
+  --text-700: #{$text-plum-muted};
+  --text-900: #21121e;
+  --text-950: #{$text-ink};
+
+  --background-50: #{$bg-dominant};
+  --background-100: #{$bg-surface};
+  --background-200: #ebe1ad;
+
+  --primary-100: #e9e2e2;
+  --primary-200: #{$primary-border};
+  --primary-500: #93706c;
+  --primary-600: #{$primary-muted};
+  --primary-800: #{$primary-structural};
+  --primary-900: #{$primary-dark};
+  --primary-950: #0f0b0b;
+
+  --accent-100: #f2e0d9;
+  --accent-200: #e4c1b4;
+  --accent-500: #{$accent-terracotta};
+  --accent-600: #{$accent-terracotta-hover};
+}
+
+// Completely hide scrollbars across all browsers while preserving scroll functionality
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-x: hidden;
+  background-color: var(--background-50);
+  color: var(--text-950);
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.font-serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.text-muted-stone {
+  color: var(--primary-600);
+}
+
+.text-accent {
+  color: var(--accent-500) !important;
+}
+
+.bg-dominant {
+  background-color: var(--background-50);
+}
+
+.bg-surface-warm {
+  background-color: var(--background-100);
+}
+
+.bg-espresso {
+  background-color: var(--primary-900);
+}
+
+.border-hairline {
+  border-color: var(--primary-200) !important;
+}
+
+// 10% Accent CTA Button
+.btn-accent {
+  background-color: var(--accent-500);
+  border-color: var(--accent-500);
+  color: #ffffff;
+  transition: background-color 0.3s ease, transform 0.25s ease, border-color 0.3s ease;
+}
+
+.btn-accent:hover,
+.btn-accent:focus-visible {
+  background-color: var(--accent-600);
+  border-color: var(--accent-600);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+// Navbar glass transition
+.taha-navbar {
+  transition: background-color 0.45s ease, border-color 0.45s ease, backdrop-filter 0.45s ease;
+}
+
+.taha-navbar.scrolled {
+  background-color: rgba(250, 248, 235, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--primary-200);
+}
+
+// Full-screen Hero without faded background text
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--primary-950);
+}
+
+.hero-bg-layer {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  opacity: 0;
+  transform: scale(1.02) rotate(0deg);
+  transition: opacity 1.8s ease-in-out;
+  will-change: opacity, transform;
+}
+
+.hero-bg-layer.active {
+  opacity: 1;
+  animation: heroSlowRotateZoom 16s ease-in-out infinite alternate;
+}
+
+@keyframes heroSlowRotateZoom {
+  0% {
+    transform: scale(1.02) rotate(-0.6deg);
+  }
+  100% {
+    transform: scale(1.08) rotate(0.7deg);
+  }
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 11, 11, 0.56) 0%,
+    rgba(15, 11, 11, 0.34) 48%,
+    rgba(15, 11, 11, 0.84) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+}
+
+.hero-title-drift {
+  animation: gentleTitleDrift 9s ease-in-out infinite alternate;
+}
+
+@keyframes gentleTitleDrift {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-7px);
+  }
+}
+
+// Architectural cards & hover polish
+.arch-card {
+  background-color: #ffffff;
+  border: 1px solid var(--primary-200);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.arch-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-500);
+  box-shadow: 0 18px 38px rgba(29, 22, 22, 0.08);
+}
+
+.gallery-img-wrap {
+  overflow: hidden;
+  background-color: var(--background-100);
+}
+
+.gallery-img-wrap img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-card:hover .gallery-img-wrap img {
+  transform: scale(1.04);
+}
+
+.snap-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-layer.active,
+  .hero-title-drift {
+    animation: none;
+  }
+}
